@@ -1,0 +1,15 @@
+  homevpn-manager:
+    build:
+      context: ./homevpn-manager
+    container_name: homevpn-manager
+    restart: unless-stopped
+    ports:
+      - "${HOMEVPN_MANAGER_PORT:-8081}:8081"
+    environment:
+      - WIREGUARD_CONTAINER=wireguard
+      - WIREGUARD_CONFIG_DIR=/wireguard
+      - COMPOSE_DIR=/compose
+    volumes:
+      - ${CONFIG}/appdata/wireguard:/wireguard
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./:/compose
